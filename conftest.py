@@ -1,7 +1,9 @@
 import pytest
 import requests
+import logging
 from api.users_api import UsersAPI
 
+logger = logging.getLogger(__name__)
 
 @pytest.fixture
 def base_url():
@@ -10,12 +12,12 @@ def base_url():
 
 @pytest.fixture(scope="module")
 def api_session():
-    print("Создание сессии")
+    logger.info("Create session")
     session = requests.Session()
 
     yield session
 
-    print("Закрытие сессии")
+    logger.info("Close session")
     session.close()
 
 @pytest.fixture
