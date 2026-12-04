@@ -58,7 +58,7 @@ class UsersAPI:
     def update_user(self, user_id, payload):
         url = f"{self.base_url}/users/{user_id}"
 
-        logger.info("PATCH %s", url)
+        logger.info("PUT %s", url)
 
         response = self.session.patch(url, json=payload, timeout=10)
 
