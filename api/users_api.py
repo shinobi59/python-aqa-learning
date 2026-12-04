@@ -60,7 +60,7 @@ class UsersAPI:
 
         logger.info("PUT %s", url)
 
-        response = self.session.patch(url, json=payload, timeout=10)
+        response = self.session.put(url, json=payload, timeout=10)
 
         logger.debug("Response time: %.3f seconds", response.elapsed.total_seconds())
         logger.info("Response status: %s", response.status_code)
