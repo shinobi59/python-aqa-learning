@@ -14,22 +14,22 @@ class UsersAPI:
 
         response = self.session.get(url, timeout=10)
 
-        logger.debug("Response status: %s", response.elapsed.total_seconds())
+        logger.debug("Response time: %.3f seconds", response.elapsed.total_seconds())
         logger.info("Response status: %s", response.status_code)
 
-        return self.session.get(url, timeout=10)
+        return response
 
     def get_posts(self):
         url = f"{self.base_url}/posts"
 
-        logger.info("POST %s", url)
+        logger.info("GET %s", url)
 
         response = self.session.get(url, timeout=10)
 
-        logger.debug("Response status: %s", response.elapsed.total_seconds())
+        logger.debug("Response time: %.3f seconds", response.elapsed.total_seconds())
         logger.info("Response status: %s", response.status_code)
 
-        return self.session.get(url, timeout=10)
+        return response
 
     def get_users(self):
         url = f"{self.base_url}/users"
@@ -38,10 +38,10 @@ class UsersAPI:
 
         response = self.session.get(url, timeout=10)
 
-        logger.debug("Response status: %s", response.elapsed.total_seconds())
+        logger.debug("Response time: %.3f seconds", response.elapsed.total_seconds())
         logger.info("Response status: %s", response.status_code)
 
-        return self.session.get(url, timeout=10)
+        return response
 
     def create_user(self, payload):
         url = f"{self.base_url}/users"
@@ -50,22 +50,22 @@ class UsersAPI:
 
         response = self.session.post(url, json=payload, timeout=10)
 
-        logger.debug("Response status: %s", response.elapsed.total_seconds())
+        logger.debug("Response time: %.3f seconds", response.elapsed.total_seconds())
         logger.info("Response status: %s", response.status_code)
 
-        return self.session.post(url, json=payload, timeout=10)
+        return response
 
     def update_user(self, user_id, payload):
         url = f"{self.base_url}/users/{user_id}"
 
-        logger.info("PUT %s", url)
+        logger.info("PATCH %s", url)
 
         response = self.session.patch(url, json=payload, timeout=10)
 
-        logger.debug("Response status: %s", response.elapsed.total_seconds())
+        logger.debug("Response time: %.3f seconds", response.elapsed.total_seconds())
         logger.info("Response status: %s", response.status_code)
 
-        return self.session.put(url, json=payload, timeout=10)
+        return response
 
     def patch_user(self, user_id, payload):
         url = f"{self.base_url}/users/{user_id}"
@@ -74,10 +74,10 @@ class UsersAPI:
 
         response = self.session.patch(url, json=payload, timeout=10)
 
-        logger.debug("Response status: %s", response.elapsed.total_seconds())
+        logger.debug("Response time: %.3f seconds", response.elapsed.total_seconds())
         logger.info("Response status: %s", response.status_code)
 
-        return self.session.patch(url, json=payload, timeout=10)
+        return response
 
     def delete_user(self, user_id):
         url = f"{self.base_url}/users/{user_id}"
@@ -86,6 +86,6 @@ class UsersAPI:
 
         response = self.session.delete(url, timeout=10)
 
-        logger.debug("Response status: %s", response.elapsed.total_seconds())
+        logger.debug("Response time: %.3f seconds", response.elapsed.total_seconds())
         logger.info("Response status: %s", response.status_code)
-        return self.session.delete(url, timeout=10)
+        return response
