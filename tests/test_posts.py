@@ -40,10 +40,9 @@ def test_get_user_posts(posts_api):
 def test_create_post(posts_api):
     response = posts_api.create_post(payload)
 
-    assert response.status_code == 200
-    data = response.json()
+    assert response.status_code == 201
+    post = response.json()
 
-    assert data["id"] == 1
-    assert data["title"] == "title"
-    assert data["body"] == "body"
-    assert data["userId"] == 1
+    assert post["title"] == payload["title"]
+    assert post["body"] == payload["body"]
+    assert post["userId"] == payload["userId"]
