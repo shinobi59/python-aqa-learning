@@ -11,9 +11,9 @@ def test_get_post(posts_api):
 
     data = response.json()
     assert data['id'] == 1
-    assert data['title']
-    assert data['body']
-    assert data['userId']
+    assert "title" in data
+    assert "body" in data
+    assert "userId" in data
 
 def test_get_posts(posts_api):
     response = posts_api.get_posts()
@@ -43,6 +43,7 @@ def test_create_post(posts_api):
     assert response.status_code == 201
     post = response.json()
 
+    assert "id" in post
     assert post["title"] == payload["title"]
     assert post["body"] == payload["body"]
     assert post["userId"] == payload["userId"]

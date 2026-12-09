@@ -20,7 +20,7 @@ The project demonstrates API testing techniques, reusable test architecture, CRU
 
 ## Features
 
-- 30 automated test cases
+- 33 automated test cases
 - Positive and negative API testing
 - GET, POST, PUT, PATCH and DELETE requests
 - Parameterized tests
@@ -28,6 +28,8 @@ The project demonstrates API testing techniques, reusable test architecture, CRU
 - Pytest fixtures and session management
 - JSON Schema validation
 - Response status and data validation
+- Logging and Exception handling
+- OOP API clients
 
 ## Project Structure
 
@@ -90,8 +92,8 @@ JSONPlaceholder simulates write operations. Created, updated and deleted resourc
 - [x] Test parameterization
 - [x] CRUD operations
 - [x] JSON Schema validation
-- [ ] Logging
-- [ ] Exception handling
+- [x] Logging
+- [x] Exception handling
 - [ ] Allure reporting
 - [ ] CI/CD integration
 

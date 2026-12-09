@@ -1,7 +1,5 @@
-import logging
 from api.BaseAPI import BaseAPI
 
-logger = logging.getLogger(__name__)
 
 class UsersAPI(BaseAPI):
     def get_user(self, user_id):
