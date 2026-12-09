@@ -16,7 +16,7 @@ class UsersAPI:
         logger.info("%s %s", method, url)
 
         try:
-            response = self.session.get(method=method, url=url, timeout=10, **kwargs)
+            response = self.session.get(url=url, timeout=10, **kwargs)
             logger.debug("%s %s", method, url)
 
         except requests.exceptions.Timeout:
@@ -39,10 +39,10 @@ class UsersAPI:
         return self._request("POST", "/users", json=payload)
 
     def update_user(self, user_id, payload):
-        return self._request("PUT", "/users/{user_id}", json=payload)
+        return self._request("PUT", f"/users/{user_id}", json=payload)
 
     def patch_user(self, user_id, payload):
-        return self._request("PATCH", "/users/{user_id}", json=payload)
+        return self._request("PATCH", f"/users/{user_id}", json=payload)
 
     def delete_user(self, user_id):
-        return self._request("DELETE", "/users/{user_id}", status_code=204)
+        return self._request("DELETE", f"/users/{user_id}")
