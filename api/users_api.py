@@ -16,13 +16,31 @@ class UsersAPI:
         logger.info("%s %s", method, url)
 
         try:
-            response = self.session.get(url=url, timeout=10, **kwargs)
-            logger.debug("%s %s", method, url)
+            response = self.session.request(
+                method=method,
+                url=url,
+                timeout=10,
+                **kwargs
+            )
 
         except requests.exceptions.Timeout:
             logger.error("Request timed out: %s", url)
             raise
 
+        except requests.exceptions.ConnectionError:
+            logger.error("Connection error: %s", url)
+            raise
+
+        except requests.exceptions.RequestException:
+            logger.error("Request failed with exception: %s", url)
+            raise
+
+        logger.info("Response status: %s", response.status_code)
+
+        logger.debug(
+                "Response time: %.3f seconds",
+                response.elapsed.total_seconds()
+            )
         return response
 
 
