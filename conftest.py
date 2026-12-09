@@ -1,6 +1,8 @@
 import pytest
 import requests
 import logging
+
+from api.posts_api import PostsAPI
 from api.users_api import UsersAPI
 
 logger = logging.getLogger(__name__)
@@ -23,3 +25,7 @@ def api_session():
 @pytest.fixture
 def users_api(base_url, api_session):
     return UsersAPI(base_url, api_session)
+
+@pytest.fixture
+def posts_api(base_url, api_session):
+    return PostsAPI(base_url, api_session)

@@ -1,0 +1,49 @@
+payload = {
+    "title": "Test publication",
+    "body": "Created by automated test",
+    "userId": 1
+}
+
+def test_get_post(posts_api):
+    response = posts_api.get_post(1)
+
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data['id'] == 1
+    assert data['title']
+    assert data['body']
+    assert data['userId']
+
+def test_get_posts(posts_api):
+    response = posts_api.get_posts()
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert isinstance(data, list)
+    assert len(data) == 100
+
+def test_get_user_posts(posts_api):
+    response = posts_api.get_user_posts(1)
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert isinstance(data, list)
+    assert len(data) == 10
+
+    for data in data:
+        assert data['userId'] == 1
+
+def test_create_post(posts_api):
+    response = posts_api.create_post(payload)
+
+    assert response.status_code == 200
+    data = response.json()
+
+    assert data["id"] == 1
+    assert data["title"] == "title"
+    assert data["body"] == "body"
+    assert data["userId"] == 1
