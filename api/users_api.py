@@ -1,5 +1,7 @@
 import logging
 
+import requests
+
 logger = logging.getLogger(__name__)
 
 class UsersAPI:
@@ -7,85 +9,40 @@ class UsersAPI:
         self.base_url = base_url
         self.session = session
 
-    def get_user(self, user_id):
-        url = f"{self.base_url}/users/{user_id}"
 
-        logger.info("GET %s", url)
+    def _request(self, method, endpoint, **kwargs):
+        url = f"{self.base_url}{endpoint}"
 
-        response = self.session.get(url, timeout=10)
+        logger.info("%s %s", method, url)
 
-        logger.debug("Response time: %.3f seconds", response.elapsed.total_seconds())
-        logger.info("Response status: %s", response.status_code)
+        try:
+            response = self.session.get(method=method, url=url, timeout=10, **kwargs)
+            logger.debug("%s %s", method, url)
+
+        except requests.exceptions.Timeout:
+            logger.error("Request timed out: %s", url)
+            raise
 
         return response
+
+
+    def get_user(self, user_id):
+        return self._request("GET", f"/users/{user_id}")
 
     def get_posts(self):
-        url = f"{self.base_url}/posts"
-
-        logger.info("GET %s", url)
-
-        response = self.session.get(url, timeout=10)
-
-        logger.debug("Response time: %.3f seconds", response.elapsed.total_seconds())
-        logger.info("Response status: %s", response.status_code)
-
-        return response
+        return self._request("GET", "/posts")
 
     def get_users(self):
-        url = f"{self.base_url}/users"
-
-        logger.info("GET %s", url)
-
-        response = self.session.get(url, timeout=10)
-
-        logger.debug("Response time: %.3f seconds", response.elapsed.total_seconds())
-        logger.info("Response status: %s", response.status_code)
-
-        return response
+        return self._request("GET", "/users")
 
     def create_user(self, payload):
-        url = f"{self.base_url}/users"
-
-        logger.info("POST %s", url)
-
-        response = self.session.post(url, json=payload, timeout=10)
-
-        logger.debug("Response time: %.3f seconds", response.elapsed.total_seconds())
-        logger.info("Response status: %s", response.status_code)
-
-        return response
+        return self._request("POST", "/users", json=payload)
 
     def update_user(self, user_id, payload):
-        url = f"{self.base_url}/users/{user_id}"
-
-        logger.info("PUT %s", url)
-
-        response = self.session.put(url, json=payload, timeout=10)
-
-        logger.debug("Response time: %.3f seconds", response.elapsed.total_seconds())
-        logger.info("Response status: %s", response.status_code)
-
-        return response
+        return self._request("PUT", "/users/{user_id}", json=payload)
 
     def patch_user(self, user_id, payload):
-        url = f"{self.base_url}/users/{user_id}"
-
-        logger.info("PATCH %s", url)
-
-        response = self.session.patch(url, json=payload, timeout=10)
-
-        logger.debug("Response time: %.3f seconds", response.elapsed.total_seconds())
-        logger.info("Response status: %s", response.status_code)
-
-        return response
+        return self._request("PATCH", "/users/{user_id}", json=payload)
 
     def delete_user(self, user_id):
-        url = f"{self.base_url}/users/{user_id}"
-
-        logger.info("DELETE %s", url)
-
-        response = self.session.delete(url, timeout=10)
-
-        logger.debug("Response time: %.3f seconds", response.elapsed.total_seconds())
-        logger.info("Response status: %s", response.status_code)
-        return response
+        return self._request("DELETE", "/users/{user_id}", status_code=204)
