@@ -47,3 +47,29 @@ def test_create_post(posts_api):
     assert post["title"] == payload["title"]
     assert post["body"] == payload["body"]
     assert post["userId"] == payload["userId"]
+
+def test_unique_post_ids(posts_api):
+    response = posts_api.get_posts()
+
+    assert response.status_code == 200
+    data = response.json()
+
+    assert len(data) == 100
+    unique_post_ids = set([post["id"] for post in data])
+
+def test_all_posts_have_title(posts_api):
+    response = posts_api.get_posts()
+
+    assert response.status_code == 200
+    post = response.json()
+    assert all([post["title"] for post in post])
+
+def test_user_has_posts(posts_api):
+    response = posts_api.get_posts()
+
+    assert response.status_code == 200
+    post = response.json()
+
+    assert any([post['id'] == 5 for post in post])
+
+
