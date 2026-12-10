@@ -29,3 +29,9 @@ def check_all_adults(users):
 def check_any_active(users):
     active_users = any([user["active"] for user in users])
     return active_users
+
+def generate_even_numbers(limit):
+    even_numbers = [number for number in range(1, limit + 1) if number % 2 == 0]
+    return even_numbers
+
+print(generate_even_numbers(10))
