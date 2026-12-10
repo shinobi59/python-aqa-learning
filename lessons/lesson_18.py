@@ -31,7 +31,7 @@ def check_any_active(users):
     return active_users
 
 def generate_even_numbers(limit):
-    for i in range(0, limit, 2):
+    for i in range(0, limit + 1, 2):
         yield i
 
 print(list(generate_even_numbers(10)))
