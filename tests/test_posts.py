@@ -62,6 +62,8 @@ def test_all_posts_have_title(posts_api):
 
     assert response.status_code == 200
     post = response.json()
+    assert isinstance(post, list)
+    assert post
     assert all(isinstance(post['title'], str) and bool(post['title']) for post in post)
 
 def test_user_has_posts(posts_api):
