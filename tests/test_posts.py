@@ -71,5 +71,3 @@ def test_user_has_posts(posts_api):
     post = response.json()
 
     assert any([post['userId'] == 5 for post in post])
-
-
