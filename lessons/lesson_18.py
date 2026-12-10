@@ -19,11 +19,11 @@ def get_users_by_id(users):
     return users_by_id
 
 def get_unique_ages(users):
-    unique_ages = [user["age"] for user in users]
+    unique_ages = {user["age"] for user in users}
     return unique_ages
 
 def check_all_adults(users):
-    is_adults = all([user["age"] > 18 for user in users])
+    is_adults = all(user["age"] >= 18 for user in users)
     return is_adults
 
 def check_any_active(users):
@@ -31,7 +31,9 @@ def check_any_active(users):
     return active_users
 
 def generate_even_numbers(limit):
-    even_numbers = [number for number in range(1, limit + 1) if number % 2 == 0]
-    return even_numbers
+    for i in range(0, limit, 2):
+        yield i
+        return
 
-print(generate_even_numbers(10))
+print(generate_even_numbers(5))
+print(get_unique_ages(users))

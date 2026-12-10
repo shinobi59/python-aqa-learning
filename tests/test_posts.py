@@ -34,8 +34,7 @@ def test_get_user_posts(posts_api):
     assert isinstance(data, list)
     assert len(data) == 10
 
-    for data in data:
-        assert data['userId'] == 1
+    assert all(data["userId"] == 1 for data in data)
 
 def test_create_post(posts_api):
     response = posts_api.create_post(payload)
@@ -56,13 +55,14 @@ def test_unique_post_ids(posts_api):
 
     assert len(data) == 100
     unique_post_ids = set([post["id"] for post in data])
+    assert len(data) == len(unique_post_ids)
 
 def test_all_posts_have_title(posts_api):
     response = posts_api.get_posts()
 
     assert response.status_code == 200
     post = response.json()
-    assert all([post["title"] for post in post])
+    assert isinstance([post["title"] for post in post], str)
 
 def test_user_has_posts(posts_api):
     response = posts_api.get_posts()
@@ -70,6 +70,6 @@ def test_user_has_posts(posts_api):
     assert response.status_code == 200
     post = response.json()
 
-    assert any([post['id'] == 5 for post in post])
+    assert any([post['userId'] == 5 for post in post])
 
 
